@@ -8,24 +8,12 @@
       name="description"
       content="Explore Santai In Medewi in West Bali. Walk through the garden, look out from the veranda and find a spot by the pool."
     />
-    <link rel="preload" as="image" href="assets/1000957632.jpg" />
+    <link rel="preload" as="image" href="assets/1000957633.jpg" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
       <defs>
-        <symbol
-          id="seal"
-          viewBox="0 0 60 46"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2.4"
-        >
-          <path
-            d="M15 28a15 15 0 0 1 30 0M30 0v8M16 4l4 7M6 14l7 4M2 27h7M44 4l-4 7M54 14l-7 4M58 27h-7"
-          />
-          <path d="M3 33q9-5 18 0t18 0t18 0M3 41q9-5 18 0t18 0t18 0" />
-        </symbol>
         <symbol
           id="arrow"
           viewBox="0 0 32 24"
@@ -37,208 +25,158 @@
         </symbol>
       </defs>
     </svg>
+    <header id="home">
+      <a class="brand" href="#home"
+        ><svg
+          viewBox="0 0 64 52"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 21 20 6h24l18 15H2m14 0 14-15M7 22v14h50V22M19 36V22m25 14V22M8 25l10 10M8 35l10-10m27 0 11 10m-11 0 11-10M1 44q8-5 16 0t16 0t16 0t14 0"
+          /></svg
+        >Santai In Medewi</a
+      >
+      <button
+        id="menu"
+        aria-label="Open menu"
+        aria-controls="links"
+        aria-expanded="false"
+      >
+        <i></i><i></i>
+      </button>
+      <nav id="links">
+        <a href="#villa">The house</a><a href="#gallery">Photographs</a
+        ><a href="#guide">Around Medewi</a><a href="#faq">Guest info</a>
+      </nav>
+    </header>
     <main>
-      <div id="home">
-        <section class="hero" aria-label="Villa tour">
-          <div class="landscape"></div>
-          <header class="navigation">
-            <a href="#home" class="logo"
-              ><svg class="seal"><use href="#seal" /></svg>Santai In Medewi</a
-            >
-            <button
-              id="menu"
-              aria-label="Open menu"
-              aria-controls="links"
-              aria-expanded="false"
-            >
-              <b></b><b></b><b></b>
-            </button>
-            <nav id="links">
-              <a href="#villa">The villa</a><a href="#spaces">Spaces</a
-              ><a href="#gallery">Gallery</a><a href="#guide">Local guide</a
-              ><a href="#faq">FAQ</a>
-            </nav>
-            <div class="clock">Bali <time></time></div>
-          </header>
-          <div class="headline">
-            <p class="label">Medewi &#183; West Bali, Indonesia</p>
-            <h1>
-              Santai <em>in</em> <span style="display: block">Medewi</span>
-            </h1>
-            <p class="lead">
-              A garden villa with a pool and a shaded veranda on Bali&#8217;s
-              west coast.
-            </p>
-            <a class="tour" href="#villa"
-              >Discover the villa <svg><use href="#arrow" /></svg
-            ></a>
-          </div>
-          <div
-            id="deck"
-            role="group"
-            tabindex="0"
-            aria-label="Villa postcards. Swipe or use arrow keys."
-          >
-            <img src="assets/1000957633.jpg" alt="Poolside loungers" />
-          </div>
-          <div class="base">
-            <a href="#villa"
-              ><svg><use href="#arrow" /></svg>Scroll to explore</a
-            >
-            <div class="controls">
-              <span id="count" aria-live="polite"></span>
-              <button class="prev" aria-label="Previous highlight">
-                <svg><use href="#arrow" /></svg>
-              </button>
-              <button class="next" aria-label="Next highlight">
-                <svg><use href="#arrow" /></svg>
-              </button>
-            </div>
-          </div>
-          <div class="progress"></div>
-        </section>
-      </div>
+      <section class="hero" aria-label="Villa views">
+        <div id="panorama"></div>
+        <div class="bar">
+          <span id="count" aria-live="polite"></span
+          ><button class="prev" aria-label="Previous photo">
+            <svg><use href="#arrow" /></svg></button
+          ><button class="next" aria-label="Next photo">
+            <svg><use href="#arrow" /></svg>
+          </button>
+        </div>
+      </section>
       <section id="villa">
-        <div class="story">
-          <p class="label">The villa</p>
-          <h2>From the veranda<br />to the <em>pool.</em></h2>
+        <h1>A garden villa in Medewi, West Bali.</h1>
+        <div>
           <p>
-            In Indonesian, <i>santai</i> means to take it easy. Here, the day
-            can start with coffee on the shaded veranda and a few steps across
-            the lawn for a swim.
+            The house opens onto a long wooden veranda. From the front steps you
+            can see across the lawn to the pool, with three loungers lined up
+            along the water.
           </p>
-          <p>
-            When the sun gets high, pull a chair under the trees or head back to
-            the shade of the timber roof.
-          </p>
-          <a class="line" href="#gallery"
-            >See all ten photos <svg><use href="#arrow" /></svg
-          ></a>
+          <a class="link" href="#guide">Explore the neighbourhood ↓</a>
         </div>
+      </section>
+      <section id="spaces" aria-label="Inside and outside">
         <figure>
-          <img
-            loading="lazy"
-            src="assets/1000957632.jpg"
-            alt="Garden path leading to the wooden front doors"
-          />
-          <figcaption>The garden entrance</figcaption>
+          <button data-view="1">
+            <img
+              loading="lazy"
+              src="assets/1000957632.jpg"
+              alt="Wooden doors and garden path"
+            />
+          </button>
+          <figcaption>At the front door</figcaption>
         </figure>
-      </section>
-      <section id="spaces">
-        <p class="label">Around the villa</p>
-        <h2>Find your <em>spot.</em></h2>
-        <div class="split">
-          <img
-            id="spot"
-            loading="lazy"
-            src="assets/1000957633.jpg"
-            alt="Wooden loungers facing the pool"
-          />
-          <div>
-            <details open name="space" data-photo="0">
-              <summary>Pool &amp; sun deck</summary>
-              <p>
-                Take a swim, then stretch out on one of the wooden loungers
-                along the lawn. From here you can see the whole length of the
-                veranda.
-              </p>
-            </details>
-            <details name="space" data-photo="2">
-              <summary>Covered veranda</summary>
-              <p>
-                Bring a book or a cup of coffee. The timber roof shades a row of
-                seats overlooking the garden, with room to sit together.
-              </p>
-            </details>
-            <details name="space" data-photo="8">
-              <summary>Tropical garden</summary>
-              <p>
-                Follow the path from the front doors to the lawn. Look up for
-                the spreading branches that shade the entrance.
-              </p>
-            </details>
-            <details name="space" data-photo="9">
-              <summary>Bathroom</summary>
-              <p>
-                Inside, a long stone counter gives you space to unpack your
-                toiletries, with a wall mirror above the basin.
-              </p>
-            </details>
-          </div>
+        <figure>
+          <button data-view="2">
+            <img
+              loading="lazy"
+              src="assets/1000957626.jpg"
+              alt="Seating along the veranda"
+            />
+          </button>
+          <figcaption>Under the veranda roof</figcaption>
+        </figure>
+        <div class="spacesCopy">
+          <h2>Outside, all day</h2>
+          <p>
+            Take your coffee out to the veranda. The overhang keeps the seats in
+            shade while the sun moves across the garden.
+          </p>
+          <p>
+            After a swim, there’s room to dry off in the sun or sit together
+            under the trees.
+          </p>
         </div>
       </section>
-      <section id="gallery" aria-label="Interactive photo gallery">
-        <div class="top">
-          <h2>Villa <em>gallery</em></h2>
-          <div class="controls">
-            <button class="prev" aria-label="Previous photo">
-              <svg><use href="#arrow" /></svg>
-            </button>
-            <button class="next" aria-label="Next photo">
-              <svg><use href="#arrow" /></svg>
-            </button>
-          </div>
+      <section id="gallery">
+        <div class="bar">
+          <h2>Photographs</h2>
+          <button class="prev" aria-label="Previous photo">
+            <svg><use href="#arrow" /></svg></button
+          ><button class="next" aria-label="Next photo">
+            <svg><use href="#arrow" /></svg>
+          </button>
         </div>
         <div id="rail"></div>
         <div class="caption">
           <span aria-live="polite"></span
-          ><span>Drag to explore &#183; Tap to enlarge</span>
+          ><button id="expand">View full photo ⤢</button>
         </div>
       </section>
       <section id="guide">
-        <p class="label">A day in Jembrana</p>
-        <h2>Beyond <em>the villa.</em></h2>
-        <p>
-          Three stops for a day out along the west coast. Pick one or follow the
-          route from Medewi to Perancak.
-        </p>
-        <article>
-          <small>01 / Morning</small>
-          <h3>Medewi Beach</h3>
+        <div>
+          <h2>Along the<br />west coast</h2>
           <p>
-            Watch surfers from the rocky shore. If you&#8217;re planning a
-            session, you&#8217;ll find board rentals in the beach area.
+            Start at the surf break in Medewi and follow the coast towards
+            Perancak.
           </p>
+        </div>
+        <div class="route">
+          <article>
+            <small>Morning</small>
+            <h3>Medewi Beach</h3>
+            <p>
+              Watch surfers from the rocky shore. If you&#8217;re planning a
+              session, you&#8217;ll find board rentals in the beach area.
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Medewi+Bali"
+              >Beach map &#8599;</a
+            >
+          </article>
+          <article>
+            <small>Afternoon</small>
+            <h3>Pura Rambut Siwi</h3>
+            <p>
+              Stop in Yeh Embang Kangin to see a Balinese temple set on a rocky
+              bluff above the sea. Follow local guidance at the entrance.
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Pura+Rambut+Siwi+Bali"
+              >Temple map &#8599;</a
+            >
+          </article>
+          <article>
+            <small>Sunset</small>
+            <h3>Perancak</h3>
+            <p>
+              End the day in a fishing village known for its colourful boats.
+              From the beach, look west towards Java as the sun goes down.
+            </p>
+            <a
+              href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Perancak+Jembrana"
+              >Village map &#8599;</a
+            >
+          </article>
           <a
-            href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Medewi+Bali"
-            >Beach map &#8599;</a
+            class="line"
+            href="https://www.google.com/maps/dir/?api=1&amp;origin=Pantai+Medewi+Bali&amp;waypoints=Pura+Rambut+Siwi+Bali&amp;destination=Pantai+Perancak+Jembrana"
+            >Open the full route in Google Maps &#8599;</a
           >
-        </article>
-        <article>
-          <small>02 / Afternoon</small>
-          <h3>Pura Rambut Siwi</h3>
-          <p>
-            Stop in Yeh Embang Kangin to see a Balinese temple set on a rocky
-            bluff above the sea. Follow local guidance at the entrance.
-          </p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&amp;query=Pura+Rambut+Siwi+Bali"
-            >Temple map &#8599;</a
-          >
-        </article>
-        <article>
-          <small>03 / Sunset</small>
-          <h3>Perancak</h3>
-          <p>
-            End the day in a fishing village known for its colourful boats. From
-            the beach, look west towards Java as the sun goes down.
-          </p>
-          <a
-            href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Perancak+Jembrana"
-            >Village map &#8599;</a
-          >
-        </article>
-        <a
-          class="line"
-          href="https://www.google.com/maps/dir/?api=1&amp;origin=Pantai+Medewi+Bali&amp;waypoints=Pura+Rambut+Siwi+Bali&amp;destination=Pantai+Perancak+Jembrana"
-          >Open the full route in Google Maps &#8599;</a
-        >
+        </div>
       </section>
       <section id="faq">
-        <div>
-          <p class="label">Before you travel</p>
-          <h2>Plan your <em>stay.</em></h2>
-        </div>
+        <h2>Guest info</h2>
         <div>
           <details>
             <summary>Where is the villa?</summary>
@@ -260,7 +198,7 @@
             <summary>What time zone is Medewi in?</summary>
             <p>
               Bali follows Central Indonesia Time (WITA, UTC+8), one hour ahead
-              of Jakarta. The clock at the top of this page shows local time.
+              of Jakarta. It’s <time></time> in Medewi now.
             </p>
           </details>
           <details>
@@ -273,22 +211,25 @@
           </details>
         </div>
       </section>
-      <footer id="location">
-        <svg class="seal"><use href="#seal" /></svg>
-        <h2>Medewi, <em>West Bali</em></h2>
-        <a
-          class="line"
-          target="_blank"
-          rel="noopener"
-          href="https://www.google.com/maps/search/?api=1&amp;query=Medewi%2C+Bali%2C+Indonesia"
-          >Explore the area on Google Maps <svg><use href="#arrow" /></svg
-        ></a>
-        <div class="end">
-          <span>&#169; Santai In Medewi</span
-          ><a href="#home">Back to top &#8593;</a>
-        </div>
-      </footer>
     </main>
+    <footer>
+      <a class="brand" href="#home"
+        ><svg
+          viewBox="0 0 64 52"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="3"
+          aria-hidden="true"
+        >
+          <path
+            d="M2 21 20 6h24l18 15H2m14 0 14-15M7 22v14h50V22M19 36V22m25 14V22M8 25l10 10M8 35l10-10m27 0 11 10m-11 0 11-10M1 44q8-5 16 0t16 0t16 0t14 0"
+          /></svg
+        >Santai In Medewi</a
+      ><a
+        href="https://www.google.com/maps/search/?api=1&amp;query=Medewi+Bali+Indonesia"
+        >Medewi, Jembrana, Bali ↗</a
+      ><a href="#home">Back to top ↑</a>
+    </footer>
     <dialog aria-label="Full villa photograph">
       <img alt="" />
       <div class="controls">

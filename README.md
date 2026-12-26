@@ -6,7 +6,7 @@ The photo viewer uses Three.js r170 from jsDelivr. Native images and navigation 
 
 The Maps link points to the Medewi area. Confirm the property pin, booking contact and guest photo permissions before launch.
 
-The opening tour uses a stack of Three.js photo prints. Scroll, drag or use the arrow controls. In portrait mode the deck moves below the headline. With reduced motion the deck switches to a static photo with manual controls.
+The opening image uses a curved Three.js surface for swipe transitions and a scroll-linked camera. Tap to enlarge. Reduced motion uses still photos and manual navigation.
 
 ## Local guide references
 
