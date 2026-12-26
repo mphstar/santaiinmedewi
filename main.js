@@ -68,7 +68,7 @@ function viewer(hero) {
   stage.setAttribute("role", "button");
   stage.setAttribute("aria-label", "Enlarge photo. Use arrow keys to browse.");
   (hero ? $("#panorama") : $("#rail")).append(stage);
-  const image = new Image();
+  const image = hero ? $("#cover") : new Image();
   stage.append(image);
   const n = hero ? 4 : photos.length;
   let target = hero ? 0 : 4,
@@ -301,3 +301,29 @@ if (!reduce.matches) {
       observer.observe(item);
     });
 }
+
+// Use the property's calendar date, regardless of where the visitor lives.
+const arrival = $("#arrival"), departure = $("#departure");
+function setDates() {
+  arrival.min = new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Makassar" }).format(new Date());
+  const first = new Date((arrival.value || arrival.min) + "T00:00:00Z");
+  first.setUTCDate(first.getUTCDate() + 1);
+  departure.min = first.toISOString().slice(0, 10);
+  if (departure.value && departure.value < departure.min) departure.value = "";
+}
+setDates();
+arrival.addEventListener("change", setDates);
+const dateLabel = new Intl.DateTimeFormat("en-GB", { dateStyle:"medium", timeZone:"UTC" });
+$("#enquiry").onsubmit = e => {
+  e.preventDefault();
+  setDates();
+  if (!e.target.reportValidity()) return;
+  const count = Number($("#guests").value);
+  const message = "Hello Santai In Medewi! Is the villa available from " +
+    dateLabel.format(arrival.valueAsDate) + " to " + dateLabel.format(departure.valueAsDate) +
+    " for " + count + (count === 1 ? " guest" : " guests") +
+    "? Could you share the total price and check-in times? Thank you!";
+  const whatsapp = new URL($(".footcontact a[href^='https://wa.me/']").href);
+  whatsapp.searchParams.set("text", message);
+  window.location.assign(whatsapp.href);
+};

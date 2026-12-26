@@ -4,7 +4,7 @@ Static villa website in English. Run locally with `python -m http.server 8000`. 
 
 The photo viewer uses Three.js r170 from jsDelivr. Native images and navigation stay available if the CDN or WebGL is unavailable or reduced motion is enabled. Use horizontal drag, swipe or arrow keys. Click the active photo for the full image.
 
-The Maps link points to the Medewi area. Confirm the property pin, booking contact and guest photo permissions before launch.
+The Maps link points to the Medewi area. Confirm the property pin and guest photo permissions before launch.
 
 The opening image uses a curved Three.js surface for swipe transitions and a scroll-linked camera. Tap to enlarge. Reduced motion uses still photos and manual navigation.
 
@@ -15,3 +15,8 @@ The opening image uses a curved Three.js surface for swipe transitions and a scr
 - [Perancak](https://pariwisata.jembranakab.go.id/view-dtw/desa-perancak)
 
 These are independent outings. The route starts at the beach, not at the property.
+
+## Reservations and search
+The enquiry form prepares a WhatsApp draft in the browser. Guests send it themselves. Direct WhatsApp links and the business telephone are in index.html. Dates use Bali time.
+
+The canonical home page is https://santaiinmedewi.vercel.app/. If moving domains, change URLs in index.html, robots.txt and sitemap.xml together.
