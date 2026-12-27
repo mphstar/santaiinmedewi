@@ -169,6 +169,7 @@ function viewer(hero) {
   observer.observe(stage);
 }
 const focus = [0.48, 0.39, 0.63, 0.5];
+let setGalleryDepth;
 viewer(true);
 viewer(false);
 
@@ -194,6 +195,17 @@ function carousel(T, stage, image, hero, start, wrap) {
     frame = 0,
     width,
     height;
+  // Move the camera back when the gallery is near either edge of the viewport.
+  if (!hero) {
+    setGalleryDepth = amount => {
+      const distance = 1 / Math.tan(Math.PI / 8) + amount * .74;
+      if (Math.abs(camera.position.z-distance) < .001) return;
+      camera.position.z = distance;
+      camera.rotation.z = amount * .047;
+      schedule();
+    };
+    scheduleScroll();
+  }
   function schedule() {
     if (!frame) frame = requestAnimationFrame(draw);
   }
@@ -280,21 +292,93 @@ $("header").addEventListener("focusout", (e) => {
   if (e.relatedTarget && !$("header").contains(e.relatedTarget)) menu(false);
 });
 
-if (!reduce.matches) {
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries)
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
+// Native view timelines run in both directions. Older browsers animate on entry.
+function setupMotion() {
+  if (reduce.matches) return () => {};
+  const effects = [];
+  const cleanup = [];
+  const canScrub = typeof ViewTimeline === "function" &&
+    CSS.supports("animation-range: entry 0% cover 25%");
+  const fallback = new Map();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      const item = fallback.get(entry.target);
+      if (!item) continue;
+      observer.unobserve(entry.target);
+      effects.push(entry.target.animate(item.frames, {
+        duration: 680, delay: item.delay, easing: "cubic-bezier(.2,.7,.2,1)", fill:"backwards"
+      }));
+    }
   });
-  document
-    .querySelectorAll(".spacesCopy,#faq")
-    .forEach((item) => {
-      item.classList.add("reveal");
-      observer.observe(item);
+  function enter(selector, frames, end=22, stagger=0) {
+    document.querySelectorAll(selector).forEach((el,i) => {
+      const delay = (i%5)*stagger;
+      if (canScrub) {
+        const timeline = new ViewTimeline({subject:el,axis:"block"});
+        const animation = el.animate(frames,{
+          timeline, rangeStart:"cover "+delay+"%", rangeEnd:"cover "+(end+delay)+"%",
+          easing:"cubic-bezier(.22,.65,.3,1)",fill:"both"
+        });
+        effects.push(animation);
+        // Keyboard navigation must never land on a partially revealed control.
+        const finish = () => animation.cancel();
+        el.addEventListener("focusin",finish);
+        cleanup.push(()=>el.removeEventListener("focusin",finish));
+      } else {
+        fallback.set(el,{frames,delay:delay*24});
+        observer.observe(el);
+      }
     });
+  }
+  const rise = [{opacity:.26,translate:"0 26px"},{opacity:1,translate:"0 0"}];
+  const title = [
+    {opacity:.35,clipPath:"inset(-10% 0 85% -5%)",translate:"0 35px"},
+    {opacity:1,clipPath:"inset(-10% -5% -25% -5%)",translate:"0 0"}
+  ];
+  const edge = [
+    {opacity:.35,translate:"-18px 0",scale:".96 1"},
+    {opacity:1,translate:"0 0",scale:"1 1"}
+  ];
+  const flip = [
+    {transform:"perspective(600px) rotateX(-24deg) translateY(28px)",opacity:.32},
+    {transform:"perspective(600px) rotateX(0) translateY(0)",opacity:1}
+  ];
+  const pop = [{scale:".65",rotate:"-13deg",opacity:.25},{scale:"1.05",rotate:"3deg",opacity:1,offset:.78},{scale:"1",rotate:"0deg",opacity:1}];
+
+  // Intro and amenities
+  enter(".hero .bar > *, .caption > *",rise,16,1.4);
+  enter("h1, main h2:not(#gallery h2)",title,26);
+  enter("#villa p, #villa a, #amenities p, .spacesCopy p, #guide > div:first-child p",rise,21);
+  enter(".amenities button",flip,23,2);
+  enter(".amenities svg :is(path,circle)",[{strokeDashoffset:"1"},{strokeDashoffset:"0"}],29);
+  enter("#spaces figcaption, .room-visual small",edge,18);
+  // Price controls, gallery and coast itinerary
+  enter(".room-data > p, .room-data legend, .room-data > small, .room-data > .link",rise,19);
+  enter(".room-data label, .duration, .cost, .room-data details",edge,18,1);
+  enter("#gallery .bar button",pop,20,2);
+  enter(".route article small, .route article h3, .route article p, .route a",edge,22);
+  enter("#guestbook p, #guestbook small",rise);
+  enter("#guestbook blockquote",[
+    {rotate:"-3deg",translate:"0 45px",opacity:.35},
+    {rotate:"0deg",translate:"0 0",opacity:1}
+  ],31);
+  // End motion early on form controls so taps and the virtual keyboard stay predictable.
+  enter("#faq details",edge,16,1.2);
+  enter("#contact p",rise,17);
+  enter("#enquiry label, #enquiry button",[{opacity:.4,translate:"0 12px"},{opacity:1,translate:"0 0"}],12,.8);
+  enter(".identity .brand img",pop,17);
+  enter(".identity > a:last-child, .footlinks a, .footcontact > *",rise,11,.8);
+  enter(".credit",[{opacity:.35},{opacity:1}],5);
+  return () => {
+    observer.disconnect();
+    cleanup.forEach(fn=>fn());
+    effects.forEach(effect=>effect.cancel());
+  };
 }
+document.querySelectorAll(".amenities svg :is(path,circle)").forEach(path=>path.setAttribute("pathLength","1"));
+let clearMotion = setupMotion();
+reduce.addEventListener("change",()=>{clearMotion();clearMotion=setupMotion()});
 
 // Use the property's calendar date, regardless of where the visitor lives.
 const arrival = $("#arrival"), departure = $("#departure");
@@ -377,6 +461,13 @@ const stops = [...route.querySelectorAll("article")];
 const spaces = $("#spaces");
 const views = [...spaces.querySelectorAll("figure")];
 const panorama = $("#panorama"), heroSurface = $("#panorama .stage");
+const ribbon = document.createElement("div");
+ribbon.className = "reading-wave";
+ribbon.setAttribute("aria-hidden","true");
+document.body.append(ribbon);
+const badge = $("header .brand img");
+const tail = $(".tide");
+const photoRail = $("#rail");
 const roomArt = $(".room-visual"), gallery = $("#gallery");
 const clamp = v => Math.min(1, Math.max(0, v));
 const progress = (rect,h) => clamp((h-rect.top)/(h+rect.height));
@@ -404,6 +495,9 @@ function updateScroll(){
     sail(.25,seaBox);
     heroSurface.style.transform = "";
     marker.style.transform = "";
+    setGalleryDepth?.(0);
+    badge.style.rotate = "";
+    tail.style.removeProperty("--surge");
     stops.forEach(stop=>stop.classList.remove("here","passed"));
     showShortcut();
     return;
@@ -417,10 +511,20 @@ function updateScroll(){
   });
   const room = roomArt.getBoundingClientRect();
   const rail = gallery.getBoundingClientRect();
+  const railBox = photoRail.getBoundingClientRect();
+  const tailBox = tail.getBoundingClientRect();
+  const pageFraction = clamp(scrollY/Math.max(1,document.documentElement.scrollHeight-h));
   const track = route.getBoundingClientRect();
   const anchors = stops.map(stop=>stop.offsetTop+12);
   showShortcut();
 
+  ribbon.style.transform = "scaleX("+pageFraction+")";
+  if (scrollY < 350) badge.style.rotate = Math.min(32,scrollY*.19)+"deg";
+  if (onScreen(tailBox,h)) tail.style.setProperty("--surge",progress(tailBox,h)*-22+"%");
+  if (onScreen(railBox,h)){
+    const distance = Math.abs(progress(railBox,h)-.5);
+    setGalleryDepth?.(clamp((distance-.14)/.36)**2);
+  }
   if(onScreen(topBox,h)){
     const p = clamp((h*.18-topBox.top)/(topBox.height+h*.18));
     heroSurface.style.transform = `translate3d(0,${p*14}%,0) scale(${1+p*.16})`;

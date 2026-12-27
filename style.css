@@ -367,17 +367,6 @@ dialog img {
 .controls button {
   font-size: 25px;
 }
-.reveal {
-  opacity: 0;
-  transform: translateY(36px);
-  transition:
-    opacity 0.65s,
-    transform 0.85s;
-}
-.reveal.visible {
-  opacity: 1;
-  transform: none;
-}
 @media (max-width: 800px) {
   header {
     height: 72px;
@@ -681,6 +670,45 @@ details .link {display:inline-block;margin-bottom:22px}
   .sunset{left:58%;top:6%}
 }
 #spaces{position:relative}
-@media(prefers-reduced-motion:reduce){
-  .reveal{opacity:1;transform:none}
+
+
+/* Small motion accents share the same ocean palette as the sign. */
+@keyframes land {from{opacity:.2;translate:0 -12px} to{opacity:1;translate:0 0}}
+@keyframes unfold {from{opacity:.25;clip-path:inset(0 0 34% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes floatUp {from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
+@keyframes ink {from{scale:0 1}to{scale:1 1}}
+@keyframes waveIn {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes seaMark {from{translate:0 -7px;rotate:-6deg}to{translate:0 8px;rotate:6deg}}
+@keyframes roomShift {from{object-position:30% center}to{object-position:72% center}}
+@keyframes current {from{translate:-6% 0}to{translate:6% 0}}
+@keyframes check {from{scale:.93;opacity:.5}to{scale:1;opacity:1}}
+@media (prefers-reduced-motion:no-preference){
+  .reading-wave{position:fixed;inset:0 0 auto;height:3px;transform:scaleX(0);transform-origin:left;pointer-events:none;z-index:9;background:linear-gradient(90deg,#008bc4 0 94%,#ffd166 94%)}
+  header > a,header #menu,header #links a{animation:land .6s ease-out backwards}
+  #links a:nth-child(2){animation-delay:.06s}
+  #links a:nth-child(3){animation-delay:.12s}
+  #links a:nth-child(4){animation-delay:.18s}
+  #links a:nth-child(5){animation-delay:.24s}
+  #panorama{animation:unfold .85s cubic-bezier(.2,.72,.18,1) backwards}
+  .amenities svg :is(path,circle){stroke-dasharray:1;stroke-dashoffset:0}
+  .amenities button{transform-origin:center bottom}
+  .route article h3,.route article p,.room-data label,#faq details{transform-origin:left}
+  .tide svg{translate:var(--surge,0%) 0}
+  details[open] > :not(summary){animation:floatUp .36s ease-out}
+  #summary:not(:empty),#estimate,#quick:not([hidden]),dialog[open]{animation:floatUp .36s ease-out}
+  #rooms input:checked + span{animation:check .35s ease-out}
+  #contact input,#questions{transition:border-color .25s,box-shadow .25s}
+  #contact :is(input,textarea):focus{border-color:var(--blue);box-shadow:0 3px 0 var(--ocean)}
+  @media(max-width:800px){
+    header #links:not(.open) a{animation:none}
+    header #links.open a{animation-name:floatUp}
+  }
+  @supports (animation-timeline:view()){
+    h1::after{content:"";display:block;margin-top:.22em;width:2.8em;height:.19em;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 12'%3E%3Cpath d='M2 6Q12 -1 22 6T42 6T62 6T82 6T102 6T122 6T142 6Q150 0 158 5' fill='none' stroke='%23008bc4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") left center/contain no-repeat;animation:waveIn linear both;animation-timeline:view();animation-range:cover 4% cover 38%}
+    .amenities svg{animation:seaMark linear both;animation-timeline:view();animation-range:cover 5% cover 98%}
+    .amenities button:nth-child(even) svg{animation-direction:reverse}
+    .room-visual img{animation:roomShift linear both;animation-timeline:view()}
+    .horizon path:first-child{transform:scaleX(1.22);transform-origin:center;animation:current linear both;animation-timeline:view()}
+    #guestbook blockquote::after{content:"";display:block;height:4px;width:35%;background:var(--sun);margin-top:16px;transform-origin:left;animation:ink linear both;animation-timeline:view();animation-range:cover 0% cover 36%}
+  }
 }
