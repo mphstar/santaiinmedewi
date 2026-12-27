@@ -6,6 +6,9 @@
     <title>Santai Inn Medewi | Garden Villa with Pool in West Bali</title>
     <meta name="description" content="Explore Santai Inn Medewi, a villa with a garden, outdoor pool and shaded veranda in Medewi, Jembrana. View photos and plan your stay on Bali’s west coast.">
     <link rel="canonical" href="https://santaiinmedewi.vercel.app/">
+    <link rel="alternate" hreflang="en" href="https://santaiinmedewi.vercel.app/">
+    <link rel="alternate" hreflang="id" href="https://santaiinmedewi.vercel.app/id/">
+    <link rel="alternate" hreflang="x-default" href="https://santaiinmedewi.vercel.app/">
     <meta name="theme-color" content="#008bc4">
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <meta name="robots" content="max-image-preview:large">
@@ -71,8 +74,8 @@
   ]
 }
     </script>
-    <link rel="preload" as="image" href="assets/1000957633.jpg" />
-    <link rel="stylesheet" href="style.css" />
+    <link rel="preload" as="image" href="/assets/1000957633.jpg" />
+    <link rel="stylesheet" href="/style.css" />
   </head>
   <body>
     <svg width="0" height="0" style="position: absolute" aria-hidden="true">
@@ -90,6 +93,7 @@
     </svg>
     <header id="home">
       <a class="brand" href="#home"><img src="/favicon.svg" width="82" height="82" alt="">Santai Inn Medewi</a>
+      <a class="language" href="/id/" lang="id" hreflang="id" aria-label="Bahasa Indonesia">ID</a>
       <button
         id="menu"
         aria-label="Open menu"
@@ -106,7 +110,7 @@
     </header>
     <main>
       <section class="hero" aria-label="Villa views">
-        <div id="panorama"><img id="cover" src="assets/1000957633.jpg" width="1536" height="691" fetchpriority="high" alt="Pool and garden at Santai Inn Medewi, West Bali"></div>
+        <div id="panorama"><img id="cover" src="/assets/1000957633.jpg" width="1536" height="691" fetchpriority="high" alt="Pool and garden at Santai Inn Medewi, West Bali"></div>
         <div class="bar">
           <span id="count" aria-live="polite"></span
           ><button class="prev" aria-label="Previous photo">
@@ -127,12 +131,23 @@
           <a class="link" href="#contact">Enquire about a stay ↓</a>
         </div>
       </section>
+      <section id="amenities">
+        <h2>At the villa</h2>
+        <p>Choose a space to see its photo.</p>
+        <div class="amenities">
+          <button data-view="5"><svg viewBox="0 0 48 48"><path d="M3 33q5-5 10 0t10 0t10 0t10 0M3 40q5-5 10 0t10 0t10 0t10 0M11 32V12a5 5 0 0 1 10 0M28 33V12a5 5 0 0 1 10 0M11 18h17M11 25h17"/></svg>Outdoor pool</button>
+          <button data-view="0"><svg viewBox="0 0 48 48"><path d="M3 12l12 17h29M7 36h35M14 29l-4 11m27-11 4 11"/><circle cx="32" cy="13" r="7"/></svg>Sun loungers</button>
+          <button data-view="2"><svg viewBox="0 0 48 48"><path d="M3 20L24 5l21 15H3M8 20v21h32V20M8 29h32M8 29l13 12 13-12M14 29l13 12 13-12"/></svg>Covered veranda</button>
+          <button data-view="8"><svg viewBox="0 0 48 48"><path d="M24 44V22Q25 6 44 6Q45 26 24 26M24 36Q3 37 4 15Q24 15 24 36M14 25l10 11m0-11 10-10"/></svg>Garden</button>
+          <button data-view="9"><svg viewBox="0 0 48 48"><path d="M8 24V10Q8 4 14 4T20 10v5m-5 0h10M3 24h42M6 24q2 14 14 14h8q12 0 14-14M14 37l-3 6m23-6 3 6"/></svg>Bathroom</button>
+        </div>
+      </section>
       <section id="spaces" aria-label="Inside and outside">
         <figure>
           <button data-view="1">
             <img
               loading="lazy"
-              src="assets/1000957632.jpg"
+              src="/assets/1000957632.jpg"
               alt="Wooden doors and garden path"
             />
           </button>
@@ -142,7 +157,7 @@
           <button data-view="2">
             <img
               loading="lazy"
-              src="assets/1000957626.jpg"
+              src="/assets/1000957626.jpg"
               alt="Seating along the veranda"
             />
           </button>
@@ -234,9 +249,13 @@
             <summary>Where is the villa?</summary>
             <p>
               Santai Inn Medewi is in Medewi, Jembrana, on Bali&#8217;s west
-              coast. The map below shows the village. Use your host&#8217;s
-              exact pin for the final stretch.
+              coast. The map shows the village. Ask us for the villa pin before you travel.
             </p>
+          </details>
+          <details>
+            <summary>Can I see the bedrooms before booking?</summary>
+            <p>Send us your dates and group size so we can share bedroom photos and confirm the sleeping arrangements.</p>
+            <a class="link" href="https://wa.me/61433271273?text=Hello%20Santai%20Inn%20Medewi%21%20Could%20I%20see%20bedroom%20photos%20and%20bed%20options%3F">Request bedroom photos ↗</a>
           </details>
           <details>
             <summary>What should I pack?</summary>
@@ -274,6 +293,8 @@
           <label>Check-in<input type="date" id="arrival" required></label>
           <label>Check-out<input type="date" id="departure" required></label>
           <label class="wide">Guests<input type="number" min="1" step="1" value="2" id="guests" required></label>
+          <label class="wide">Questions for the host (optional)<textarea id="questions" rows="2" maxlength="400" placeholder="For example, can we check in after 8 pm?"></textarea></label>
+          <output class="wide" id="summary" for="arrival departure guests" aria-live="polite"></output>
           <button class="wide" type="submit">Continue to WhatsApp ↗︎</button>
         </form>
       </section>
@@ -288,11 +309,13 @@
       ></div>
       <div class="footlinks">
         <a href="#villa">The house</a><a href="#gallery">Photographs</a>
+        <a href="#amenities">At the villa</a>
         <a href="#guide">Around Medewi</a><a href="#faq">Guest info</a>
       </div>
       <div class="footcontact"><a href="#contact">Reservations ↗︎</a><a href="https://wa.me/61433271273">WhatsApp +61 433 271 273</a><span>Medewi, Bali · UTC+8</span></div>
       <div class="credit"><span>© Santai Inn Medewi</span><a href="#home">Back to top ↑</a></div>
     </footer>
+    <a id="quick" href="#contact" hidden>Ask about dates ↓</a>
     <dialog aria-label="Full villa photograph">
       <img alt="" />
       <div class="controls">
@@ -302,6 +325,6 @@
         ><button class="close" aria-label="Close photo">&#215;</button>
       </div>
     </dialog>
-    <script src="main.js" type="module"></script>
+    <script src="/main.js" type="module"></script>
   </body>
 </html>

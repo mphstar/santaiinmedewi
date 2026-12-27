@@ -20,3 +20,6 @@ These are independent outings. The route starts at the beach, not at the propert
 The enquiry form prepares a WhatsApp draft in the browser. Guests send it themselves. Direct WhatsApp links and the business telephone are in index.html. Dates use Bali time.
 
 The canonical home page is https://santaiinmedewi.vercel.app/. If moving domains, change URLs in index.html, robots.txt and sitemap.xml together.
+
+## Languages
+The English page lives at / and Indonesian at /id/. Keep both HTML files in sync when editing contacts, navigation, metadata and content. They share main.js, style.css, photos and the logo. The language link preserves the current section. The reservation draft is composed in the selected language. Form entries stay in the current page until the guest continues to WhatsApp.

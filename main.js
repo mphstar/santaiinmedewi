@@ -1,4 +1,5 @@
 const $ = (s) => document.querySelector(s);
+const indonesian = document.documentElement.lang === "id";
 const photos = [
   [33, "Poolside loungers"],
   [32, "Garden entrance"],
@@ -11,7 +12,11 @@ const photos = [
   [27, "Garden trees"],
   [25, "Bathroom"],
 ];
-const src = (i) => "assets/10009576" + photos[i][0] + ".jpg";
+if (indonesian) {
+  const captions = ["Kursi berjemur","Pintu masuk","Teras teduh","Sepanjang teras","Halaman rumput","Kolam renang","Tampak luar vila","Halaman vila","Pepohonan","Kamar mandi"];
+  photos.forEach((photo,i)=>photo[1]=captions[i]);
+}
+const src = (i) => "/assets/10009576" + photos[i][0] + ".jpg";
 const number = (i) => String(i + 1).padStart(2, "0");
 const reduce = matchMedia("(prefers-reduced-motion: reduce)");
 const clock = new Intl.DateTimeFormat("en-GB", {
@@ -27,7 +32,7 @@ setInterval(tick, 15000);
 function menu(open) {
   $("#links").classList.toggle("open", open);
   $("#menu").setAttribute("aria-expanded", open);
-  $("#menu").setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  $("#menu").setAttribute("aria-label", indonesian ? (open ? "Tutup menu" : "Buka menu") : (open ? "Close menu" : "Open menu"));
 }
 $("#menu").onclick = () => menu(!$("#links").classList.contains("open"));
 $("#links").onclick = () => menu(false);
@@ -66,7 +71,7 @@ function viewer(hero) {
   stage.className = "stage";
   stage.tabIndex = 0;
   stage.setAttribute("role", "button");
-  stage.setAttribute("aria-label", "Enlarge photo. Use arrow keys to browse.");
+  stage.setAttribute("aria-label", indonesian ? "Perbesar foto. Gunakan tombol panah untuk menelusuri." : "Enlarge photo. Use arrow keys to browse.");
   (hero ? $("#panorama") : $("#rail")).append(stage);
   const image = hero ? $("#cover") : new Image();
   stage.append(image);
@@ -313,17 +318,47 @@ function setDates() {
 }
 setDates();
 arrival.addEventListener("change", setDates);
-const dateLabel = new Intl.DateTimeFormat("en-GB", { dateStyle:"medium", timeZone:"UTC" });
+const dateLabel = new Intl.DateTimeFormat(indonesian ? "id-ID" : "en-GB", { dateStyle:"medium", timeZone:"UTC" });
+const guests = $("#guests");
+function summarize(){
+  const nights = (departure.valueAsNumber - arrival.valueAsNumber)/86400000;
+  const count = guests.valueAsNumber;
+  const valid = arrival.validity.valid && departure.validity.valid && guests.validity.valid && nights>0;
+  const summary = !valid ? "" : indonesian
+    ? nights + " malam · " + count + " tamu"
+    : nights + (nights===1 ? " night" : " nights") + " · " + count + (count===1 ? " guest" : " guests");
+  $("#summary").textContent=summary;
+  return summary;
+}
+$("#enquiry").addEventListener("input",summarize);
+$("#enquiry").addEventListener("change",summarize);
+window.addEventListener("pageshow",()=>{setDates();summarize()});
 $("#enquiry").onsubmit = e => {
   e.preventDefault();
   setDates();
-  if (!e.target.reportValidity()) return;
-  const count = Number($("#guests").value);
-  const message = "Hello Santai Inn Medewi! Is the villa available from " +
-    dateLabel.format(arrival.valueAsDate) + " to " + dateLabel.format(departure.valueAsDate) +
-    " for " + count + (count === 1 ? " guest" : " guests") +
-    "? Could you share the total price and check-in times? Thank you!";
+  const stay=summarize();
+  if (!e.target.reportValidity() || !stay) return;
+  const dates = dateLabel.format(arrival.valueAsDate) + " – " + dateLabel.format(departure.valueAsDate);
+  const extra = $("#questions").value.trim();
+  const message = indonesian
+    ? "Halo Santai Inn Medewi! Apakah vila tersedia pada " + dates + " (" + stay + ")? Mohon info total harga dan waktu check-in. Terima kasih!"
+    : "Hello Santai Inn Medewi! Is the villa available on " + dates + " (" + stay + ")? Could you share the total price and check-in times? Thank you!";
   const whatsapp = new URL($(".footcontact a[href^='https://wa.me/']").href);
-  whatsapp.searchParams.set("text", message);
+  whatsapp.searchParams.set("text",message + (extra ? "\n\n" + extra : ""));
   window.location.assign(whatsapp.href);
 };
+
+// Keep the mobile shortcut away from the hero, reservation form and footer.
+const quick=$("#quick");
+function showShortcut(){
+  quick.hidden=$(".hero").getBoundingClientRect().bottom>0 ||
+    $("#contact").getBoundingClientRect().top <= window.innerHeight;
+}
+window.addEventListener("scroll",showShortcut,{passive:true});
+window.addEventListener("resize",showShortcut);
+showShortcut();
+$(".language").addEventListener("click",()=>{
+  const section=Array.from(document.querySelectorAll("main section[id]"))
+    .find(el=>el.getBoundingClientRect().bottom>0 && el.getBoundingClientRect().top<innerHeight*.45);
+  $(".language").hash=section?.id || "";
+});
