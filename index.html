@@ -128,7 +128,6 @@
             can see across the lawn to the pool, with three loungers lined up
             along the water.
           </p>
-          <a class="link room-link" href="#rooms">Sample rooms & rates ↓</a>
           <a class="link" href="#contact">Enquire about a stay ↓</a>
         </div>
       </section>
@@ -143,6 +142,29 @@
           <button data-view="9"><svg viewBox="0 0 48 48"><path d="M8 24V10Q8 4 14 4T20 10v5m-5 0h10M3 24h42M6 24q2 14 14 14h8q12 0 14-14M14 37l-3 6m23-6 3 6"/></svg>Bathroom</button>
         </div>
       </section>
+      <div class="coast" aria-hidden="true">
+        <svg class="horizon" viewBox="0 0 1000 160" preserveAspectRatio="none">
+          <path fill="#c2e6ef" d="M0 100Q125 62 250 100T500 100T750 100T1000 100V138H0Z"/>
+          <path id="swell" fill="none" d="M0 111C100 65 155 155 250 111S405 67 500 111S655 155 750 111S900 65 1000 111"/>
+          <path fill="#008bc4" d="M0 111C100 65 155 155 250 111S405 67 500 111S655 155 750 111S900 65 1000 111V160H0Z"/>
+          <path fill="#005a86" d="M0 128Q125 161 250 128T500 128T750 128T1000 128V160H0Z"/>
+          <path fill="#f8f5ee" d="M0 143Q125 116 250 143T500 143T750 143T1000 143V160H0Z"/>
+        </svg>
+        <svg class="sunset" viewBox="0 0 180 100">
+          <circle cx="75" cy="54" r="42" fill="#ffd166"/>
+          <path d="M106 28q10-4 17 4q5-11 17-12m-4 26q7-3 13 3q5-8 12-8M27 48q7-4 16 4q3-10 12-11" fill="none" stroke="#005a86" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <svg class="boat" viewBox="0 0 120 96">
+          <g stroke="#143850" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M50 7v76M19 83l-8-14" fill="none"/>
+            <path fill="#ffd166" d="M55 14Q87 40 96 68L55 72Z"/>
+            <path fill="#fffaf0" d="M44 29L16 70L44 74Z"/>
+            <path fill="#f47746" d="M49 8L24 12l24 6Z"/>
+            <path fill="#fffaf0" d="M6 77Q53 86 113 72L98 87Q56 97 20 90Z"/>
+            <path d="M24 82l8 9m7-8 6 8m41-11-9 10" stroke="#008bc4"/>
+          </g>
+        </svg>
+      </div>
       <section id="spaces" aria-label="Inside and outside">
         <figure>
           <button data-view="1">
@@ -182,7 +204,6 @@
           <small>Concept illustration · Not a property photo</small>
         </div>
         <div class="room-data">
-          <strong class="sample">Sample · Unconfirmed</strong>
           <h2 id="rooms-title">Estimate a stay</h2>
           <p>Room types, rates, capacity and amenities here are examples. Ask the host for current details.</p>
           <fieldset>
@@ -197,7 +218,7 @@
           </div>
           <div class="cost"><strong>Sample total</strong><output id="estimate" aria-live="polite">Rp1.300.000</output></div>
           <small>One room, before taxes and additional fees.</small>
-          <details><summary>Sample amenities and policies</summary>
+          <details><summary>Amenities and policies</summary>
             <p>Example amenities include air conditioning, Wi-Fi, a desk and a shared kitchen.</p>
             <p>Sample schedule: check-in from 2 pm and check-out before 11 am Bali time. Example cancellation policy: free cancellation up to 7 days before arrival.</p>
           </details>
@@ -228,6 +249,7 @@
           </p>
         </div>
         <div class="route">
+          <span class="route-marker" aria-hidden="true"></span>
           <article>
             <small>Morning</small>
             <h3>Medewi Beach</h3>

@@ -265,17 +265,6 @@ function carousel(T, stage, image, hero, start, wrap) {
   canvas.addEventListener("webglcontextrestored", resize);
   canvas.hidden = true;
   stage.append(canvas);
-  if (hero) {
-    const pan = () => {
-      const box = stage.getBoundingClientRect();
-      if (box.bottom < 0) return;
-      camera.zoom = 1 + Math.max(0, -box.top / box.height) * 0.24;
-      camera.updateProjectionMatrix();
-      schedule();
-    };
-    window.addEventListener("scroll", pan, { passive: true });
-    pan();
-  }
   new ResizeObserver(resize).observe(stage);
   resize();
   return (value) => {
@@ -300,7 +289,7 @@ if (!reduce.matches) {
       }
   });
   document
-    .querySelectorAll("figure,.spacesCopy,article,#faq")
+    .querySelectorAll(".spacesCopy,#faq")
     .forEach((item) => {
       item.classList.add("reveal");
       observer.observe(item);
@@ -356,9 +345,7 @@ function showShortcut(){
     $(".hero").getBoundingClientRect().bottom>0 ||
     $("#contact").getBoundingClientRect().top <= window.innerHeight;
 }
-window.addEventListener("scroll",showShortcut,{passive:true});
-window.addEventListener("resize",showShortcut);
-showShortcut();
+
 $(".language").addEventListener("click",()=>{
   const section=Array.from(document.querySelectorAll("main section[id]"))
     .find(el=>el.getBoundingClientRect().bottom>0 && el.getBoundingClientRect().top<innerHeight*.45);
@@ -382,3 +369,93 @@ $("#less").onclick = () => { duration.stepDown(); updateEstimate(); };
 $("#more").onclick = () => { duration.stepUp(); updateEstimate(); };
 window.addEventListener("pageshow",updateEstimate);
 updateEstimate();
+
+// Scroll sets positions directly. No wheel interception, scroll locking or idle loop.
+const coast = $(".coast"), boat = $(".boat"), sun = $(".sunset");
+const swell = $("#swell"), route = $(".route"), marker = $(".route-marker");
+const stops = [...route.querySelectorAll("article")];
+const spaces = $("#spaces");
+const views = [...spaces.querySelectorAll("figure")];
+const panorama = $("#panorama"), heroSurface = $("#panorama .stage");
+const roomArt = $(".room-visual"), gallery = $("#gallery");
+const clamp = v => Math.min(1, Math.max(0, v));
+const progress = (rect,h) => clamp((h-rect.top)/(h+rect.height));
+const onScreen = (rect,h) => rect.bottom >= -50 && rect.top <= h+50;
+
+// Sample the curve once. Scale its tangent with the responsive viewBox.
+const pathLength = swell.getTotalLength();
+const points = Array.from({length:201},(_,i)=>swell.getPointAtLength(i*pathLength/200));
+function sail(t,box){
+  const step = 200*(.14+.72*t);
+  const i = Math.floor(step), a = points[i], b = points[i+1];
+  const dx = b.x-a.x, dy = b.y-a.y;
+  const sx = box.width/1000, sy = box.height/160;
+  const x = (a.x+dx*(step-i))*sx, y = (a.y+dy*(step-i))*sy;
+  const angle = Math.atan2(dy*sy,dx*sx)*.65;
+  boat.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-92%) rotate(${angle}rad)`;
+  sun.style.transform = `translate3d(${(t-.5)*-28}%,${(t-.5)*-25}%,0)`;
+}
+let scrollFrame = 0;
+function updateScroll(){
+  scrollFrame = 0;
+  const h = window.innerHeight;
+  const seaBox = coast.getBoundingClientRect();
+  if(reduce.matches){
+    sail(.25,seaBox);
+    heroSurface.style.transform = "";
+    marker.style.transform = "";
+    stops.forEach(stop=>stop.classList.remove("here","passed"));
+    showShortcut();
+    return;
+  }
+  const topBox = panorama.getBoundingClientRect();
+  // Read layout coordinates before transforms so parallax never feeds back into itself.
+  const origin = spaces.getBoundingClientRect().top;
+  const frames = views.map(view=>{
+    const top = origin + view.offsetTop, height = view.offsetHeight;
+    return {top, height, bottom:top+height};
+  });
+  const room = roomArt.getBoundingClientRect();
+  const rail = gallery.getBoundingClientRect();
+  const track = route.getBoundingClientRect();
+  const anchors = stops.map(stop=>stop.offsetTop+12);
+  showShortcut();
+
+  if(onScreen(topBox,h)){
+    const p = clamp((h*.18-topBox.top)/(topBox.height+h*.18));
+    heroSurface.style.transform = `translate3d(0,${p*14}%,0) scale(${1+p*.16})`;
+  }
+  if(onScreen(seaBox,h)) sail(progress(seaBox,h),seaBox);
+  frames.forEach((box,i)=>{
+    if(!onScreen(box,h)) return;
+    const p = progress(box,h)-.5;
+    const direction = i===0 ? 1 : -1;
+    views[i].style.setProperty("--lift", (p*direction*Math.min(72,innerWidth*.08))+"px");
+    views[i].style.setProperty("--drift", (p*direction*15)+"%");
+  });
+  if(onScreen(room,h)){
+    const p = clamp((h-room.top)/Math.min(room.height,h*.5));
+    roomArt.style.setProperty("--inset", (1-p)**2*65+"%");
+  }
+  if(onScreen(rail,h)){
+    gallery.style.setProperty("--slide", -Math.min(innerWidth*.035,48)*(1-clamp((h-rail.top)/(h*.45)))+"px");
+  }
+  if(onScreen(track,h)){
+    const y = Math.min(anchors.at(-1),Math.max(0,h*.46-track.top));
+    marker.style.transform = `scaleY(${y/track.height})`;
+    const current = anchors.filter(a=>a<=y).length-1;
+    stops.forEach((stop,i)=>{
+      stop.classList.toggle("passed",i<current);
+      stop.classList.toggle("here",i===current);
+    });
+  }
+}
+function scheduleScroll(){
+  if(!scrollFrame)scrollFrame=requestAnimationFrame(updateScroll);
+}
+window.addEventListener("scroll",scheduleScroll,{passive:true});
+window.addEventListener("resize",scheduleScroll);
+window.addEventListener("pageshow",scheduleScroll);
+reduce.addEventListener("change",scheduleScroll);
+new ResizeObserver(scheduleScroll).observe(document.body);
+updateScroll();

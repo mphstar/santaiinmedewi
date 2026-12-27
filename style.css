@@ -619,11 +619,9 @@ details .link {display:inline-block;margin-bottom:22px}
 }
 @media(max-width:360px){header .brand{font-size:16px;gap:5px}header .brand img{width:45px;height:45px}}
 
-.room-link{display:block;width:fit-content;margin-bottom:14px}
 #rooms,#guestbook{display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;margin:0 8vw var(--space);align-items:start}
 .room-visual{position:sticky;top:30px}
 .room-visual img{display:block;width:100%;height:auto;aspect-ratio:1.12;object-fit:cover;margin-bottom:10px}
-.sample{display:inline-block;color:var(--ink);background:var(--sun);padding:5px 12px;font-size:13px;border-radius:20px}
 #rooms h2,#guestbook h2{font-size:clamp(34px,3.6vw,68px);margin:18px 0}
 .room-data{min-width:0}
 #rooms fieldset{margin:0;padding:0;border:none;min-width:0}
@@ -658,4 +656,31 @@ details .link {display:inline-block;margin-bottom:22px}
  #rooms label,.duration,.cost{font-size:14px;gap:7px}
  #rooms small{font-size:13px}
  .duration button{width:38px;height:38px}
+}
+
+/* Coastal scene. The SVG's actual wave is also the boat's motion path. */
+#amenities{margin-bottom:0;border-bottom:none;padding-bottom:0}
+.coast{height:clamp(155px,16vw,288px);position:relative;overflow:hidden;margin:0 0 clamp(36px,5vw,96px);isolation:isolate}
+.horizon{position:absolute;inset:0;width:100%;height:100%}
+.sunset{position:absolute;left:65%;top:11%;width:clamp(110px,17vw,280px);height:58%;z-index:-1}
+.boat{position:absolute;width:clamp(72px,8vw,150px);height:auto;left:0;top:0;transform-origin:50% 92%;transform:translate(22vw,45%)}
+.route{position:relative}
+.route-marker{position:absolute;left:-2px;top:0;height:100%;width:3px;background:var(--ocean);transform:scaleY(0);transform-origin:top}
+.route article:before{transition:background .3s,box-shadow .3s}
+.route article.passed:before{background:var(--ocean)}
+.route article.here:before{background:var(--sun);box-shadow:0 0 0 5px var(--blue);outline:0}
+@media(prefers-reduced-motion:no-preference){
+  #panorama .stage{transform-origin:50% 100%}
+  #spaces figure{transform:translate3d(0,var(--lift,0px),0)}
+  #spaces button img{translate:0 var(--drift,0%);scale:1.18}
+  .room-visual img{clip-path:inset(0 var(--inset,0%) 0 0)}
+  #gallery h2{transform:translateX(var(--slide,0px))}
+}
+@media(max-width:800px){
+  .coast{height:146px}
+  .sunset{left:58%;top:6%}
+}
+#spaces{position:relative}
+@media(prefers-reduced-motion:reduce){
+  .reveal{opacity:1;transform:none}
 }
