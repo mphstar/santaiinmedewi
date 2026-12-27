@@ -23,3 +23,6 @@ The canonical home page is https://santaiinmedewi.vercel.app/. If moving domains
 
 ## Languages
 The English page lives at / and Indonesian at /id/. Keep both HTML files in sync when editing contacts, navigation, metadata and content. They share main.js, style.css, photos and the logo. The language link preserves the current section. The reservation draft is composed in the selected language. Form entries stay in the current page until the guest continues to WhatsApp.
+
+## Sample material
+The room illustration, rates, room capacities, amenities in the estimator, example policies, suggested meeting point and fictional guestbook entry are for design review. Replace or remove them in both pages before treating them as property information. They are labelled and marked data-nosnippet. The estimator uses IDR per room per night, separately from the WhatsApp form. Do not add sample prices or reviews to structured data.

@@ -351,7 +351,9 @@ $("#enquiry").onsubmit = e => {
 // Keep the mobile shortcut away from the hero, reservation form and footer.
 const quick=$("#quick");
 function showShortcut(){
-  quick.hidden=$(".hero").getBoundingClientRect().bottom>0 ||
+  const controls=$(".room-data").getBoundingClientRect();
+  quick.hidden=(controls.top < innerHeight && controls.bottom > innerHeight-90) ||
+    $(".hero").getBoundingClientRect().bottom>0 ||
     $("#contact").getBoundingClientRect().top <= window.innerHeight;
 }
 window.addEventListener("scroll",showShortcut,{passive:true});
@@ -362,3 +364,21 @@ $(".language").addEventListener("click",()=>{
     .find(el=>el.getBoundingClientRect().bottom>0 && el.getBoundingClientRect().top<innerHeight*.45);
   $(".language").hash=section?.id || "";
 });
+
+// The preview uses hypothetical rates only. Never include them in reservation messages.
+const duration = $("#length");
+const rupiah = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
+function updateEstimate(){
+  const nights = duration.valueAsNumber;
+  const rate = Number($('#rooms input[name="room"]:checked').value);
+  const valid = duration.validity.valid;
+  $("#less").disabled = valid && nights === Number(duration.min);
+  $("#more").disabled = valid && nights === Number(duration.max);
+  $("#estimate").textContent = valid ? "Rp" + rupiah.format(rate * nights)
+    : (indonesian ? "Isi 1–365 malam" : "Enter 1–365 nights");
+}
+$("#rooms").addEventListener("input",updateEstimate);
+$("#less").onclick = () => { duration.stepDown(); updateEstimate(); };
+$("#more").onclick = () => { duration.stepUp(); updateEstimate(); };
+window.addEventListener("pageshow",updateEstimate);
+updateEstimate();

@@ -126,6 +126,7 @@
           <p>
             Dari teras kayu Santai Inn Medewi di Bali Barat, kamu bisa melihat hamparan rumput dan tiga kursi berjemur yang berjajar di tepi kolam.
           </p>
+          <a class="link room-link" href="#rooms">Simulasi kamar & harga ↓</a>
           <a class="link" href="#contact">Tanya ketersediaan ↓</a>
         </div>
       </section>
@@ -169,6 +170,34 @@
           <p>
             Setelah berenang, kamu bisa berjemur di tepi kolam atau duduk bersama di bawah pohon.
           </p>
+        </div>
+      </section>
+      <section id="rooms" data-nosnippet aria-labelledby="rooms-title">
+        <div class="room-visual">
+          <img loading="lazy" width="1536" height="1024" src="/assets/room-sample.webp" alt="Ilustrasi kamar dengan tempat tidur rotan menghadap taman">
+          <small>Ilustrasi konsep kamar · Bukan foto vila</small>
+        </div>
+        <div class="room-data">
+          <strong class="sample">Contoh · Belum dikonfirmasi</strong>
+          <h2 id="rooms-title">Simulasi menginap</h2>
+          <p>Tipe kamar, harga, kapasitas dan fasilitas di sini hanya contoh. Tanyakan detail aktual kepada pengelola.</p>
+          <fieldset>
+            <legend>Contoh tipe kamar</legend>
+            <label><input type="radio" name="room" value="650000" checked><span>Garden Queen<small>2 tamu · 1 ranjang queen</small></span><b>Rp650.000<small>per malam</small></b></label>
+            <label><input type="radio" name="room" value="1050000"><span>Family Terrace<small>4 tamu · 1 queen + 2 single</small></span><b>Rp1.050.000<small>per malam</small></b></label>
+          </fieldset>
+          <div class="duration"><span>Jumlah malam</span>
+            <button id="less" type="button" aria-label="Kurangi satu malam">−</button>
+            <input id="length" type="number" min="1" step="1" max="365" value="2" required aria-label="Jumlah malam">
+            <button id="more" type="button" aria-label="Tambah satu malam">+</button>
+          </div>
+          <div class="cost"><strong>Total simulasi</strong><output id="estimate" aria-live="polite">Rp1.300.000</output></div>
+          <small>Untuk satu kamar, sebelum pajak dan biaya tambahan.</small>
+          <details><summary>Contoh fasilitas dan ketentuan</summary>
+            <p>Contoh fasilitas kamar meliputi AC, Wi-Fi, meja kerja dan akses dapur bersama.</p>
+            <p>Contoh jadwal: check-in mulai pukul 14.00 dan check-out sebelum pukul 11.00 WITA. Contoh kebijakan pembatalan gratis hingga 7 hari sebelum kedatangan.</p>
+          </details>
+          <a href="#contact" class="link">Tanyakan harga sebenarnya ↓</a>
         </div>
       </section>
       <section id="gallery">
@@ -234,6 +263,13 @@
           >
         </div>
       </section>
+      <section id="guestbook" data-nosnippet aria-labelledby="book-title">
+        <div>
+          <h2 id="book-title">Contoh ulasan</h2>
+          <p>Teks fiktif untuk pratinjau desain. Belum ada ulasan tamu yang ditampilkan.</p>
+        </div>
+        <blockquote>“Setiap pagi kami sarapan di teras. Anak-anak paling suka duduk di tepi kolam sambil melihat burung di taman.”<small>Contoh fiktif · Perjalanan keluarga</small></blockquote>
+      </section>
       <section id="faq">
         <h2>Info tamu</h2>
         <div>
@@ -242,6 +278,8 @@
             <p>
               Santai Inn Medewi berada di Medewi, Jembrana, Bali Barat. Peta menunjukkan area desa. Hubungi kami untuk meminta titik lokasi vila sebelum berangkat.
             </p>
+          <a class="link" href="https://wa.me/61433271273?text=Halo%20Santai%20Inn%20Medewi%21%20Boleh%20minta%20titik%20lokasi%20vila%20dan%20petunjuk%20arah%3F">Minta titik lokasi vila ↗</a>
+            <div class="meeting" data-nosnippet>Contoh titik temu di area Medewi, bukan alamat vila. Konfirmasi dengan pengelola sebelum berangkat. <a class="link" href="https://www.google.com/maps/search/?api=1&amp;query=Pantai+Medewi+Bali">Pantai Medewi ↗</a></div>
           </details>
           <details>
             <summary>Bisa lihat foto kamar sebelum memesan?</summary>

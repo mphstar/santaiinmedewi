@@ -618,3 +618,44 @@ details .link {display:inline-block;margin-bottom:22px}
   html{scroll-padding-bottom:76px}
 }
 @media(max-width:360px){header .brand{font-size:16px;gap:5px}header .brand img{width:45px;height:45px}}
+
+.room-link{display:block;width:fit-content;margin-bottom:14px}
+#rooms,#guestbook{display:grid;grid-template-columns:1.05fr 1fr;gap:5vw;margin:0 8vw var(--space);align-items:start}
+.room-visual{position:sticky;top:30px}
+.room-visual img{display:block;width:100%;height:auto;aspect-ratio:1.12;object-fit:cover;margin-bottom:10px}
+.sample{display:inline-block;color:var(--ink);background:var(--sun);padding:5px 12px;font-size:13px;border-radius:20px}
+#rooms h2,#guestbook h2{font-size:clamp(34px,3.6vw,68px);margin:18px 0}
+.room-data{min-width:0}
+#rooms fieldset{margin:0;padding:0;border:none;min-width:0}
+#rooms legend{font-size:14px;font-weight:600;padding:0 0 10px}
+#rooms label,.duration,.cost{display:flex;align-items:center;border-top:1px solid #b6ccd3;padding:16px 0;gap:12px}
+#rooms label{cursor:pointer}
+#rooms label:has(:checked){color:var(--blue);font-weight:600}
+#rooms label input{width:19px;height:19px;flex:none;accent-color:var(--blue);margin:0;padding:0}
+#rooms label b{margin-left:auto;text-align:right}
+#rooms small,#guestbook small{display:block;color:#365471;font-size:14px;line-height:1.5;font-weight:400}
+.duration span{margin-right:auto}
+.duration button{width:42px;height:42px;background:#e3f4f9;color:var(--blue);font-size:22px;border-radius:50%}
+.duration button:disabled{opacity:.42;cursor:default}
+#length{width:58px;text-align:center;padding:4px;height:42px;margin:0;appearance:textfield}
+#length::-webkit-inner-spin-button,#length::-webkit-outer-spin-button{appearance:none}
+.cost{justify-content:space-between;color:var(--blue);padding-bottom:4px}
+#estimate{font-size:clamp(20px,1.7vw,36px);font-weight:bold;letter-spacing:-.04em}
+#rooms details{margin:20px 0;border-bottom:1px solid #b6ccd3}
+#rooms summary{font-size:16px;padding:12px 0}
+#guestbook{border-top:1px solid #b6ccd3;padding-top:4vw}
+#guestbook blockquote{margin:18px 0 0;color:var(--blue);font-size:clamp(23px,2.1vw,42px);line-height:1.3;letter-spacing:-.025em}
+#guestbook small{margin-top:16px;letter-spacing:0}
+.meeting{font-size:14px;padding-bottom:10px}
+@media(max-width:900px){
+ #rooms,#guestbook{margin-inline:var(--pad);grid-template-columns:minmax(0,1fr);gap:20px}
+ .room-visual{position:static}
+ .room-visual img{aspect-ratio:1.5}
+ #guestbook blockquote{margin:0}
+ #guestbook p{margin-bottom:0}
+}
+@media(max-width:480px){
+ #rooms label,.duration,.cost{font-size:14px;gap:7px}
+ #rooms small{font-size:13px}
+ .duration button{width:38px;height:38px}
+}
