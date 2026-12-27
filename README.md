@@ -1,4 +1,4 @@
-# Santai In Medewi
+# Santai Inn Medewi
 
 Static villa website in English. Run locally with `python -m http.server 8000`. In Vercel import this repository as Other, using the root with no build command.
 

@@ -171,7 +171,7 @@ viewer(false);
 function carousel(T, stage, image, hero, start, wrap) {
   const gpu = new T.WebGLRenderer({ antialias: true });
   gpu.setPixelRatio(Math.min(devicePixelRatio, 1.6));
-  gpu.setClearColor(hero ? 0xfdfdfb : 0xe4eff4);
+  gpu.setClearColor(hero ? 0xf8f5ee : 0xe3f4f9);
   const canvas = gpu.domElement;
   const scene = new T.Scene();
   const camera = new T.PerspectiveCamera(45, 1, 0.1, 100);
@@ -319,7 +319,7 @@ $("#enquiry").onsubmit = e => {
   setDates();
   if (!e.target.reportValidity()) return;
   const count = Number($("#guests").value);
-  const message = "Hello Santai In Medewi! Is the villa available from " +
+  const message = "Hello Santai Inn Medewi! Is the villa available from " +
     dateLabel.format(arrival.valueAsDate) + " to " + dateLabel.format(departure.valueAsDate) +
     " for " + count + (count === 1 ? " guest" : " guests") +
     "? Could you share the total price and check-in times? Thank you!";

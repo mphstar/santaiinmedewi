@@ -1,6 +1,6 @@
 :root {
-  --blue: #153c67;
-  --ink: #182f43;
+  --blue: #005a86;
+  --ink: #172331;
   --pad: clamp(18px, 3vw, 70px);
   --space: clamp(70px, 9vw, 180px);
 }
@@ -22,7 +22,7 @@ body {
   font:
     16px/1.55 Arial,
     sans-serif;
-  background: #fdfdfb;
+  background: #f8f5ee;
   color: var(--ink);
 }
 a,
@@ -39,10 +39,10 @@ button {
 }
 button:hover,
 a:hover {
-  color: #3075a6;
+  color: #006c99;
 }
 :focus-visible {
-  outline: 2px solid #4786cf;
+  outline: 2px solid #008bc4;
   outline-offset: 3px;
 }
 header,
@@ -250,7 +250,7 @@ figcaption {
   margin-bottom: 22px;
 }
 #gallery {
-  background: #e4eff4;
+  background: #e3f4f9;
   padding: 6vw 0;
 }
 #gallery .bar,
@@ -292,7 +292,7 @@ article:before {
   border-radius: 50%;
   left: -38px;
   top: 7px;
-  outline: 5px solid #fdfdfb;
+  outline: 5px solid #f8f5ee;
 }
 article h3 {
   margin: 8px 0 16px;
@@ -407,7 +407,7 @@ dialog img {
     top: 100%;
     inset-inline: 0;
     flex-direction: column;
-    background: #fdfdfb;
+    background: #f8f5ee;
     padding: 0 var(--pad) 18px;
     gap: 0;
     align-items: stretch;
@@ -503,6 +503,7 @@ dialog img {
   }
   * {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -513,7 +514,7 @@ dialog img {
   display:grid;
   grid-template-columns:1fr 1fr;
   gap:8vw;
-  background:#e4eff4;
+  background:#e3f4f9;
 }
 #contact h2 {margin-bottom:26px}
 .note {font-size:15px;color:#365471}
@@ -524,7 +525,7 @@ input {display:block;min-width:0;width:100%;margin-top:7px;font:16px/1.45 Arial,
 input {height:50px}
 
 #enquiry button[type=submit] {background:var(--blue);padding:15px;color:white}
-#enquiry button[type=submit]:hover {background:#23527e}
+#enquiry button[type=submit]:hover {background:#004366}
 
 footer {display:grid;grid-template-columns:1.6fr 1fr 1fr;padding:56px 8vw 26px;gap:36px;align-items:start}
 footer>div {display:grid;justify-items:start;gap:12px}
@@ -549,4 +550,43 @@ footer a:hover {text-decoration:underline;text-underline-offset:4px}
 .footcontact a { white-space:nowrap }
 @media(min-width:801px) and (max-width:1000px){
   footer {padding-inline:var(--pad);gap:20px;grid-template-columns:1.35fr 1fr auto}
+}
+
+/* The round sign shares its outline and colors with the site icon. */
+:root { --ocean:#008bc4; --sun:#ffd166; }
+header {height:108px}
+.brand img {flex:none;transition:transform .45s ease}
+.brand:hover img {transform:rotate(-7deg)}
+header .brand {font-weight:800;letter-spacing:-.055em}
+header .reserve {background:var(--sun);color:var(--ink);text-decoration:none;padding:11px 20px;border-radius:32px}
+header .reserve:hover {background:var(--blue);color:white}
+h1 {font-weight:800;letter-spacing:-.06em}
+h2 {font-weight:650}
+article:before {background:var(--ocean)}
+footer .brand img {width:108px;height:108px}
+footer .brand {flex-wrap:wrap;max-width:280px}
+footer .footcontact a:first-child {color:var(--sun)}
+.tide {height:clamp(25px,4vw,72px);overflow:hidden;background:#e3f4f9;margin-bottom:-1px}
+.tide svg {display:block;width:200%;height:100%;animation:surf 15s linear infinite}
+@keyframes surf {to{transform:translateX(-25%)}}
+@media(max-width:1050px){
+  header .brand img{width:64px;height:64px}
+  header .brand {font-size:20px;gap:8px}
+  nav {gap:1.45vw}
+  header .reserve {padding:10px 14px}
+}
+@media(max-width:880px) and (min-width:801px){
+  header .brand{font-size:18px}
+  nav{font-size:13px}
+}
+@media(max-width:800px){
+  header {height:88px}
+  nav {gap:0;max-height:calc(100svh - 88px)}
+  header .reserve {margin-top:8px;text-align:center}
+  footer .brand {max-width:none}
+  footer .brand img{width:85px;height:85px}
+}
+@media(max-width:359px){
+  header .brand img{width:54px;height:54px}
+  header .brand{font-size:18px}
 }
